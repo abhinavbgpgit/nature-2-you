@@ -8,6 +8,8 @@ import FarmingModelPage from "./pages/FarmingModelPage"
 import ModuleDetailPage from "./pages/farming-modules/ModuleDetailPage"
 import IncubatorPage from "./pages/farming-modules/IncubatorPage"
 import AudiencePage from "./pages/audience/AudiencePage"
+import SchemePage from "./pages/schemes/SchemePage"
+import SaathiPage from "./pages/schemes/SaathiPage"
 import NutrientsPage from "./pages/nutrients/NutrientsPage"
 import SchoolCurriculumPage from "./pages/school-curriculum/SchoolCurriculumPage"
 import HomePage from "./pages/home/HomePage"
@@ -31,6 +33,8 @@ function App() {
         <Route path="/farming-model" element={<FarmingModelPage language={language} />} />
         <Route path="/farming-model/jugaad-incubator" element={<IncubatorPage language={language} />} />
         <Route path="/farming-model/:slug" element={<ModuleDetailPage language={language} />} />
+        <Route path="/schemes/public-participation/mygov-saathi" element={<SaathiPage language={language} />} />
+        <Route path="/schemes/:slug" element={<SchemePage language={language} />} />
         <Route path="/for/school-kids" element={<SchoolCurriculumPage language={language} />} />
         <Route path="/for/:slug" element={<AudiencePage language={language} />} />
         <Route path="/videos"element={<VideosPage language={language} />} />

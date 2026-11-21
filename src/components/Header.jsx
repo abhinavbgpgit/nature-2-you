@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
-import { Link, NavLink } from "react-router-dom"
+import { Link, NavLink, useLocation } from "react-router-dom"
 import farm2homeLogo from "../assets/nature_for_you_logo.png"
+import { schemeCategories, schemesMenu } from "../pages/schemes/schemesData"
 
 const headerCopy = {
   en: {
@@ -9,10 +10,16 @@ const headerCopy = {
     join: "Join Movement",
     nav: [
       ["Home", "/"],
-      ["Natural Farming", "/natural-farming"],
-      ["Nutrients", "/natural-farming/nutrients"],
       ["Farming Model", "/farming-model"],
     ],
+    naturalFarming: {
+      label: "Natural Farming",
+      items: [
+        ["What is natural farming", "/natural-farming"],
+        ["Plant nutrients", "/natural-farming/nutrients"],
+        ["Common questions", "/natural-farming/faq"],
+      ],
+    },
     learn: {
       label: "Learn",
       items: [
@@ -36,10 +43,16 @@ const headerCopy = {
     join: "आंदोलन से जुड़ें",
     nav: [
       ["होम", "/"],
-      ["प्राकृतिक खेती", "/natural-farming"],
-      ["पोषक तत्व", "/natural-farming/nutrients"],
       ["खेती मॉडल", "/farming-model"],
     ],
+    naturalFarming: {
+      label: "प्राकृतिक खेती",
+      items: [
+        ["प्राकृतिक खेती क्या है", "/natural-farming"],
+        ["पोषक तत्व", "/natural-farming/nutrients"],
+        ["सामान्य प्रश्न", "/natural-farming/faq"],
+      ],
+    },
     learn: {
       label: "सीखें",
       items: [
@@ -80,6 +93,12 @@ const audienceMenus = {
     ],
   },
 }
+
+// "सरकारी योजनाएँ एवं कार्यक्रम" menu, built from the schemes data.
+const schemesNav = (language) => ({
+  label: schemesMenu.label[language],
+  items: schemeCategories.map((s) => [s.title[language], `/schemes/${s.slug}`]),
+})
 
 function NavDropdown({ menu }) {
   const [open, setOpen] = useState(false)
@@ -157,11 +176,10 @@ export default function Header({ language, setLanguage }) {
           >
             {home[0]}
           </NavLink>
+          <NavDropdown menu={content.naturalFarming} />
           {rest.map(([label, to]) => (
             <NavLink
               to={to}
-              // "Nutrients" lives under /natural-farming, so match that link exactly.
-              end={to === "/natural-farming"}
               className={({ isActive }) => `nav-link ${isActive ? "selected" : ""}`}
               key={to}
             >
@@ -169,6 +187,7 @@ export default function Header({ language, setLanguage }) {
             </NavLink>
           ))}
           <NavDropdown menu={content.learn} />
+          <NavDropdown menu={schemesNav(language)} />
           <NavDropdown menu={audienceMenus[language]} />
           <NavDropdown menu={content.investor} />
         </nav>
@@ -187,18 +206,63 @@ export default function Header({ language, setLanguage }) {
           </Link>
         </div>
       </div>
-      <nav className="mobile-nav">
-        {content.nav.map(([label, to]) => (
-          <NavLink to={to} end={to === "/"} key={to}>
-            {label}
-          </NavLink>
-        ))}
-        {[...content.learn.items, ...audienceMenus[language].items, ...content.investor.items].map(([label, to]) => (
-          <NavLink to={to} key={to}>
-            {label}
-          </NavLink>
-        ))}
-      </nav>
+      <MobileNav
+        home={home}
+        rest={rest}
+        menus={[content.naturalFarming, content.learn, schemesNav(language), audienceMenus[language], content.investor]}
+      />
     </header>
+  )
+}
+
+// Phone nav: a swipeable row of links and menu buttons. Tapping a menu button
+// opens its sub-links in a panel under the row (the row itself scrolls, so the
+// panel can't hang off the button).
+function MobileNav({ home, rest, menus }) {
+  const [openLabel, setOpenLabel] = useState(null)
+  const { pathname } = useLocation()
+  const open = menus.find((m) => m.label === openLabel)
+
+  // Close the panel whenever the page changes.
+  useEffect(() => setOpenLabel(null), [pathname])
+
+  const isInMenu = (menu) => menu.items.some(([, to]) => pathname === to)
+
+  return (
+    <div className="mobile-nav-wrap">
+      <nav className="mobile-nav">
+        <NavLink to={home[1]} end>
+          {home[0]}
+        </NavLink>
+        {[menus[0], ...rest, ...menus.slice(1)].map((item) =>
+          Array.isArray(item) ? (
+            <NavLink to={item[1]} key={item[1]}>
+              {item[0]}
+            </NavLink>
+          ) : (
+            <button
+              type="button"
+              className={`mobile-nav-toggle ${isInMenu(item) ? "active" : ""} ${openLabel === item.label ? "open" : ""}`}
+              aria-expanded={openLabel === item.label}
+              onClick={() => setOpenLabel((cur) => (cur === item.label ? null : item.label))}
+              key={item.label}
+            >
+              {item.label}
+              <span aria-hidden="true">▾</span>
+            </button>
+          ),
+        )}
+      </nav>
+      {open && (
+        <div className="mobile-submenu">
+          {open.heading && <span className="mobile-submenu-heading">{open.heading}</span>}
+          {open.items.map(([label, to]) => (
+            <NavLink to={to} end key={to}>
+              {label}
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

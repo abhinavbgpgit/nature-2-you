@@ -1,43 +1,25 @@
 import { Link } from "react-router-dom"
+// Old photo background — kept for reference, replaced by the animated scene.
 // import heroBackground from "../../assets/hero_bg.png"
-import heroBackground from "../../assets/hero1.png"
-
-const blackOutline = {
-  textShadow:
-    "0 0 6px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,0.95), 0 0 28px rgba(0,0,0,0.85), 0 0 48px rgba(0,0,0,0.6)",
-}
-
-const strongOutline = {
-  textShadow:
-    "0 0 10px rgba(0,0,0,1), 0 0 22px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.8), 0 0 60px rgba(0,0,0,0.5)",
-}
+// import heroBackground from "../../assets/hero1.png"
+import HeroScene from "./HeroScene"
 
 export default function Hero({ hero }) {
   return (
-    <section
-      className="flex min-h-[calc(100vh-74px)] mt-[74px] items-center bg-center bg-cover px-5 pb-5 lg:px-10 lg:pb-[78px]"
-      style={{
-        backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 42%), url("${heroBackground}")`,
-      }}
-    >
-      <div className="relative z-[1] max-w-[1000px] text-white animate-[fadeInUp_0.8s_ease_both]">
-        <p
-          className="inline-flex mb-[22px] ml-10 border border-white/[.34] rounded-full bg-white/10 px-4 py-[10px] text-[0.76rem] font-bold tracking-[0.16em] uppercase animate-[fadeInUp_0.6s_ease_both]"
-          style={blackOutline}
-        >
+    <section className="home-hero relative flex min-h-[calc(100vh-74px)] mt-[74px] items-center overflow-hidden px-5 pb-5 lg:px-10 lg:pb-[78px]">
+      <HeroScene />
+      <div className="home-hero-copy relative z-[1] max-w-[1000px] animate-[fadeInUp_0.8s_ease_both]">
+        <p className="inline-flex mb-[22px] border border-[#1d5630]/25 rounded-full bg-white/70 px-4 py-[10px] text-[0.8rem] font-bold text-[#1d5630] backdrop-blur animate-[fadeInUp_0.6s_ease_both]">
           {hero.badge}
         </p>
-        <h1
-          className="m-0 max-w-[700px] ml-10 text-[clamp(1rem,4.5vw,4rem)] font-black leading-[0.96] animate-[fadeInUp_0.8s_ease_both]"
-          style={strongOutline}
-        >
+        <h1 className="m-0 max-w-[700px] text-[clamp(2.2rem,5vw,4.4rem)] font-black leading-[1.08] text-[#183022] animate-[fadeInUp_0.8s_ease_both]">
           {hero.title}
         </h1>
-        <div className="flex flex-wrap gap-3 mt-8 ml-10 animate-[fadeInUp_1s_ease_both]">
+        <div className="flex flex-wrap gap-3 mt-8 animate-[fadeInUp_1s_ease_both]">
           <Link className="primary-btn" to="/natural-farming">
             {hero.learn}
           </Link>
-          <Link className="secondary-btn" to="/farming-model">
+          <Link className="home-hero-outline" to="/farming-model">
             {hero.explore}
           </Link>
         </div>
