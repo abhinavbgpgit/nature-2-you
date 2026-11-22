@@ -2,14 +2,17 @@ import { Link } from "react-router-dom"
 // Old photo background — kept for reference, replaced by the animated scene.
 // import heroBackground from "../../assets/hero_bg.png"
 // import heroBackground from "../../assets/hero1.png"
-import HeroScene from "./HeroScene"
+// Cartoon-style animated scene — kept for reference, replaced by the realistic one.
+// import HeroScene from "./HeroScene"
+import HeroRealistic from "./HeroRealistic"
 
 export default function Hero({ hero }) {
   return (
-    <section className="home-hero relative flex min-h-[calc(100vh-74px)] mt-[74px] items-center overflow-hidden px-5 pb-5 lg:px-10 lg:pb-[78px]">
-      <HeroScene />
+    <section className="home-hero home-hero-real relative flex min-h-[calc(100vh-74px)] mt-[74px] items-center overflow-hidden px-5 pb-5 lg:px-10 lg:pb-[78px]">
+      {/* <HeroScene /> */}
+      <HeroRealistic />
       <div className="home-hero-copy relative z-[1] max-w-[1000px] animate-[fadeInUp_0.8s_ease_both]">
-        <p className="inline-flex mb-[22px] border border-[#1d5630]/25 rounded-full bg-white/70 px-4 py-[10px] text-[0.8rem] font-bold text-[#1d5630] backdrop-blur animate-[fadeInUp_0.6s_ease_both]">
+        <p className="home-hero-badge inline-flex mb-[22px] border border-[#1d5630]/25 rounded-full bg-white/70 px-4 py-[10px] text-[0.8rem] font-bold text-[#1d5630] backdrop-blur animate-[fadeInUp_0.6s_ease_both]">
           {hero.badge}
         </p>
         <h1 className="m-0 max-w-[700px] text-[clamp(2.2rem,5vw,4.4rem)] font-black leading-[1.08] text-[#183022] animate-[fadeInUp_0.8s_ease_both]">
