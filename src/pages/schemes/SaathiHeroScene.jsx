@@ -206,6 +206,9 @@ export function CountUp({ text, delay = 0, duration = 1500 }) {
   const shown = text.replace(/\d[\d,]*/g, (m) =>
     Math.round(Number(m.replace(/,/g, "")) * p).toLocaleString("en-IN"),
   )
+  // While counting, screen readers get the final value from a hidden copy.
+  // Once done, a single plain text node is left (so copy-paste is clean).
+  if (p >= 1) return <span ref={ref}>{text}</span>
   return (
     <span ref={ref}>
       <span aria-hidden="true">{shown}</span>

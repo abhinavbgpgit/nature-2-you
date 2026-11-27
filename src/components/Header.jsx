@@ -10,7 +10,7 @@ const headerCopy = {
     join: "Join Movement",
     nav: [
       ["Home", "/"],
-      ["Farming Model", "/farming-model"],
+      ["Earn from Farming", "/farming-model"],
     ],
     naturalFarming: {
       label: "Natural Farming",
@@ -43,7 +43,7 @@ const headerCopy = {
     join: "आंदोलन से जुड़ें",
     nav: [
       ["होम", "/"],
-      ["खेती मॉडल", "/farming-model"],
+      ["खेती से कमाई", "/farming-model"],
     ],
     naturalFarming: {
       label: "प्राकृतिक खेती",

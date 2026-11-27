@@ -34,7 +34,8 @@ export default function useScrollReveal(rootRef, { selector, animClass, inClass,
       for (let i = pending.length - 1; i >= 0; i--) {
         const el = pending[i]
         const top = pageTop(el)
-        if (top < line && top + el.offsetHeight > y) {
+        // anything above the line (also blocks skipped by a fast scroll)
+        if (top < line) {
           el.classList.add(inClass)
           pending.splice(i, 1)
         }

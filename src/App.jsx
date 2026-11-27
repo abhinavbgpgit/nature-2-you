@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom"
 import Footer from "./components/Footer"
 import Header from "./components/Header"
 import BlogPage from "./pages/BlogPage"
+import BlogArticlePage from "./pages/blog/BlogArticlePage"
 import CommunityPage from "./pages/CommunityPage"
 import FarmingModelPage from "./pages/FarmingModelPage"
 import ModuleDetailPage from "./pages/farming-modules/ModuleDetailPage"
@@ -39,6 +40,7 @@ function App() {
         <Route path="/for/:slug" element={<AudiencePage language={language} />} />
         <Route path="/videos"element={<VideosPage language={language} />} />
         <Route path="/blog" element={<BlogPage language={language} />} />
+        <Route path="/blog/:slug" element={<BlogArticlePage language={language} />} />
         <Route path="/research" element={<ResearchPage language={language} />} />
         <Route path="/community" element={<CommunityPage language={language} />} />
         <Route path="/investor/csr-concept" element={<CsrConceptPage language={language} />} />
