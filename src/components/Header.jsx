@@ -162,11 +162,11 @@ export default function Header({ language, setLanguage }) {
     <header className="site-header">
       <div className="header-inner">
         <Link to="/" className="brand">
-          <img src={farm2homeLogo} alt="Farm2Home logo" />
-          <span>
-            <strong>{content.name}</strong>
-            <small>{content.sub}</small>
-          </span>
+          {/* logo only; the name stays as the image's alt text for screen readers */}
+          <img src={farm2homeLogo} alt={content.name.trim()} />
+          <span className="brand-cloud c1" aria-hidden="true" />
+          <span className="brand-cloud c2" aria-hidden="true" />
+          <span className="brand-cloud c3" aria-hidden="true" />
         </Link>
         <nav className="desktop-nav">
           <NavLink

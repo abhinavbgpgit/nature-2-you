@@ -68,13 +68,63 @@ a {
   color: #ffffff;
 }
 
+/* logo: header height (74px) minus 5px space above and below.
+   The bar has 12px padding, so pull in by 7px on each side. */
 .brand img {
-  width: 50px;
-  height: 50px;
-  border-radius: 999px;
+  display: block;
+  width: auto;
+  height: 64px;
+  margin: -7px 0;
   object-fit: contain;
-  background: #ffffff;
-  padding: 4px;
+}
+
+/* White cloud behind the logo so it reads clearly on the dark header,
+   plus a few small clouds floating around it. The main cloud barely
+   moves; the small ones drift more, each at its own pace. */
+.brand {
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cg fill='%23fff' fill-opacity='0.97' filter='url%28%23b%29'%3E%3Crect x='14' y='50' width='172' height='44' rx='22'/%3E%3Ccircle cx='46' cy='56' r='28'/%3E%3Ccircle cx='84' cy='38' r='34'/%3E%3Ccircle cx='126' cy='34' r='31'/%3E%3Ccircle cx='160' cy='54' r='27'/%3E%3C/g%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+}
+.brand img { position: relative; z-index: 1; }
+.brand::before,
+.brand-cloud {
+  position: absolute;
+  pointer-events: none;
+  background: var(--cloud) center / 100% 100% no-repeat;
+}
+.brand::before {
+  content: "";
+  z-index: 0;
+  top: 50%;
+  left: -16px;
+  right: -30px;
+  height: 76px;
+  margin-top: -38px;
+  animation: brand-cloud-main 10s ease-in-out infinite alternate;
+}
+/* small clouds sit behind the main cloud's edge: they slip inside it
+   (hidden behind) and drift back out, each at its own pace */
+.brand-cloud {
+  z-index: -1;
+  top: 50%;
+  opacity: 0.8;
+  filter: blur(1.4px);
+  animation: brand-cloud-float var(--t) ease-in-out var(--d) infinite alternate;
+}
+.brand-cloud.c1 { left: 100%; width: 46px; height: 25px; margin: -36px 0 0 -22px; --t: 7s; --d: -1s; --in: -18px; --out: 16px; }
+.brand-cloud.c2 { left: 100%; width: 40px; height: 22px; margin: 6px 0 0 -2px; --t: 9s; --d: -5s; --in: -20px; --out: 14px; }
+.brand-cloud.c3 { left: 0; width: 38px; height: 21px; margin: -2px 0 0 -12px; --t: 8s; --d: -2s; --in: 14px; --out: -8px; }
+@keyframes brand-cloud-main {
+  0%   { transform: translate(-1.5px, 0); }
+  100% { transform: translate(1.5px, -1px); }
+}
+@keyframes brand-cloud-float {
+  0%   { transform: translate(var(--in), 1px); }
+  100% { transform: translate(var(--out), -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand::before, .brand-cloud { animation: none; }
 }
 
 .brand strong,
