@@ -207,3 +207,4 @@ export function ArToc({ title, sections }) {
     </nav>
   )
 }
+

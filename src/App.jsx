@@ -9,6 +9,7 @@ import FarmingModelPage from "./pages/FarmingModelPage"
 import ModuleDetailPage from "./pages/farming-modules/ModuleDetailPage"
 import IncubatorPage from "./pages/farming-modules/IncubatorPage"
 import AudiencePage from "./pages/audience/AudiencePage"
+import AnimalUnitPage from "./pages/animals/AnimalUnitPage"
 import SchemePage from "./pages/schemes/SchemePage"
 import SaathiPage from "./pages/schemes/SaathiPage"
 import NutrientsPage from "./pages/nutrients/NutrientsPage"
@@ -38,6 +39,7 @@ function App() {
         <Route path="/schemes/:slug" element={<SchemePage language={language} />} />
         <Route path="/for/school-kids" element={<SchoolCurriculumPage language={language} />} />
         <Route path="/for/:slug" element={<AudiencePage language={language} />} />
+        <Route path="/animals/:slug" element={<AnimalUnitPage language={language} />} />
         <Route path="/videos"element={<VideosPage language={language} />} />
         <Route path="/blog" element={<BlogPage language={language} />} />
         <Route path="/blog/:slug" element={<BlogArticlePage language={language} />} />

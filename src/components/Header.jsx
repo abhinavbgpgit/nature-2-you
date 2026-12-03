@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import farm2homeLogo from "../assets/nature_for_you_logo.png"
 import { schemeCategories, schemesMenu } from "../pages/schemes/schemesData"
+import { animalsMenu, animalUnits } from "../pages/animals/animalsData"
 
 const headerCopy = {
   en: {
@@ -93,6 +94,13 @@ const audienceMenus = {
     ],
   },
 }
+
+// "जानवर" menu: the six units of the Animal Diversity Model.
+const animalsNav = (language) => ({
+  label: animalsMenu.label[language],
+  heading: animalsMenu.heading[language],
+  items: animalUnits.map((u) => [`${u.icon} ${u.title[language]}`, `/animals/${u.slug}`]),
+})
 
 // "सरकारी योजनाएँ एवं कार्यक्रम" menu, built from the schemes data.
 const schemesNav = (language) => ({
@@ -186,6 +194,7 @@ export default function Header({ language, setLanguage }) {
               {label}
             </NavLink>
           ))}
+          <NavDropdown menu={animalsNav(language)} />
           <NavDropdown menu={content.learn} />
           <NavDropdown menu={schemesNav(language)} />
           <NavDropdown menu={audienceMenus[language]} />
@@ -209,7 +218,7 @@ export default function Header({ language, setLanguage }) {
       <MobileNav
         home={home}
         rest={rest}
-        menus={[content.naturalFarming, content.learn, schemesNav(language), audienceMenus[language], content.investor]}
+        menus={[content.naturalFarming, animalsNav(language), content.learn, schemesNav(language), audienceMenus[language], content.investor]}
       />
     </header>
   )

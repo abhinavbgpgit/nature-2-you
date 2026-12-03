@@ -1,26 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { Link } from "react-router-dom"
-import { pick } from "./pageData"
 import useScrollReveal from "../hooks/useScrollReveal"
 import { ARTICLES } from "./blog/blogData"
+import { BLOG_COPY } from "./blog/list/copy"
+import BlogHero from "./blog/list/parts/BlogHero"
+import TopicFilter from "./blog/list/parts/TopicFilter"
+import FeaturedCard from "./blog/list/parts/FeaturedCard"
+import ArticleCard from "./blog/list/parts/ArticleCard"
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=2200&q=80"
-
-export function ArticleMeta({ article, hi }) {
-  return (
-    <span className="bl-meta">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </svg>
-      {hi ? `${article.mins} मिनट पढ़ें` : `${article.mins} min read`}
-    </span>
-  )
-}
-
+// ब्लॉग पेज (/blog), KhetKitab theme में।
+//
+// कौन-सा हिस्सा कहाँ है:
+//   blog/list/copy.js                  पेज पर लिखे सारे शब्द (हिंदी + अंग्रेज़ी)
+//   blog/list/parts/BlogHero.jsx       सबसे ऊपर: पट्टी, चिप्स, शीर्षक, ✓ वाली बातें
+//   blog/list/parts/BookIllustration   हीरो की किताब-पौधे वाली तस्वीर
+//   blog/list/parts/TopicFilter.jsx    विषय चुनने के बटन
+//   blog/list/parts/FeaturedCard.jsx   सबसे बड़ा "विशेष लेख" कार्ड
+//   blog/list/parts/ArticleCard.jsx    बाक़ी लेखों के कार्ड
+//   blog/list/parts/ClockMeta.jsx      कार्ड पर घड़ी वाला "12 मिनट"
+//   blog/blogData.js                   लेखों की सूची (नाम, फ़ोटो, परिचय …)
 export default function BlogPage({ language }) {
   const hi = language === "hi"
+  const t = BLOG_COPY[hi ? "hi" : "en"]
   const [filter, setFilter] = useState("all")
   const rootRef = useRef(null)
 
@@ -28,146 +28,51 @@ export default function BlogPage({ language }) {
     window.scrollTo(0, 0)
   }, [])
 
-  const categories = useMemo(() => [...new Set(ARTICLES.map((a) => a.catEn))], [])
+  useScrollReveal(rootRef, { selector: ".ar-watch", animClass: "ar-anim", inClass: "ar-in", deps: [filter] })
+
+  const topics = useMemo(() => {
+    const cats = [...new Set(ARTICLES.map((a) => a.catEn))]
+    return [
+      { key: "all", label: t.all, count: ARTICLES.length },
+      ...cats.map((c) => {
+        const a = ARTICLES.find((x) => x.catEn === c)
+        return { key: c, label: hi ? a.catHi : a.catEn, count: ARTICLES.filter((x) => x.catEn === c).length }
+      }),
+    ]
+  }, [hi, t.all])
+
   const shown = filter === "all" ? ARTICLES : ARTICLES.filter((a) => a.catEn === filter)
   const [featured, ...rest] = shown
 
-  useScrollReveal(rootRef, {
-    selector: ".bl-watch",
-    animClass: "bl-anim",
-    inClass: "bl-in",
-    deps: [filter],
-  })
-
-  const title = hi ? "खेती का ज्ञान, सरल भाषा में।" : "Farming knowledge in plain language."
-  const readLabel = hi ? "पूरा लेख पढ़ें" : "Read article"
-
   return (
-    <div ref={rootRef} className={hi ? "bl-page bl-hi" : "bl-page"}>
-      {/* Hero */}
-      <section className="bl-hero" style={{ "--hero-image": `url("${HERO_IMAGE}")` }}>
-        <div className="bl-hero-bg" aria-hidden="true" />
-        <div className="bl-hero-shade" aria-hidden="true" />
-        <div className="bl-leaves" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => (
-            <svg key={i} viewBox="0 0 24 24" style={{ "--i": i }}>
-              <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z" />
-              <path d="M4 20 14 10" />
-            </svg>
-          ))}
-        </div>
-        <div className="bl-hero-copy">
-          <p className="bl-eyebrow">
-            <span />
-            {hi ? "ज्ञान केंद्र" : "Knowledge hub"}
-          </p>
-          <h1 aria-label={title}>
-            {title.split(" ").map((word, i) => (
-              <span className="bl-word" key={i} style={{ "--i": i }} aria-hidden="true">
-                {word}{" "}
-              </span>
-            ))}
-          </h1>
-          <p className="bl-hero-text">
-            {hi
-              ? "विज्ञान, खेती टिप्स, पर्यावरण और स्वस्थ भोजन पर उपयोगी लेख।"
-              : "Useful reading on science, farming tips, environment, and healthy food."}
-          </p>
-          <div className="bl-hero-stats">
-            <span style={{ "--i": 0 }}>
-              <strong>{ARTICLES.length}</strong> {hi ? "लेख" : "articles"}
-            </span>
-            <span style={{ "--i": 1 }}>
-              <strong>{categories.length}</strong> {hi ? "विषय" : "topics"}
-            </span>
-            <span style={{ "--i": 2 }}>
-              <strong>{hi ? "सरल" : "Plain"}</strong> {hi ? "भाषा" : "language"}
-            </span>
-          </div>
-        </div>
-        <span className="bl-scroll" aria-hidden="true" />
-      </section>
+    <div ref={rootRef} className="bg-paper text-ink pt-[118px] min-[1220px]:pt-[74px] pb-20">
+      <BlogHero t={t} articleCount={ARTICLES.length} topicCount={topics.length - 1} />
 
-      <section className="section bg-white bl-list">
-        {/* Heading + filters */}
-        <div className="bl-head bl-watch">
-          <p className="eyebrow">{hi ? "नए लेख" : "Latest reading"}</p>
-          <h2 className="section-title">
-            {hi ? "खेत और जीवन के लिए विचार।" : "Ideas for the farm and everyday life."}
-          </h2>
-          <div className="bl-filters" role="group" aria-label={hi ? "विषय चुनें" : "Choose a topic"}>
-            {["all", ...categories].map((cat, i) => {
-              const a = ARTICLES.find((x) => x.catEn === cat)
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  style={{ "--i": i }}
-                  className={filter === cat ? "is-active" : ""}
-                  aria-pressed={filter === cat}
-                  onClick={() => setFilter(cat)}
-                >
-                  {cat === "all" ? (hi ? "सभी" : "All") : pick(language, a.catEn, a.catHi)}
-                </button>
-              )
-            })}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+        <div className="ar-watch">
+          <div className="h-2 w-24 bg-khet-stripe rounded-full mb-4" />
+          <p className="text-accent font-semibold text-sm">{t.listLabel}</p>
+          <h2 className="mt-1 text-[1.6rem] md:text-[2.1rem] font-extrabold text-primary-dark leading-[1.4]">{t.listTitle}</h2>
+          <div className="mt-5">
+            <TopicFilter label={t.filterLabel} topics={topics} active={filter} onChange={setFilter} />
           </div>
         </div>
 
-        <div key={filter}>
-          {/* Featured article */}
-          {featured && (
-            <article className="bl-featured bl-watch">
-              <div className="bl-featured-media">
-                <img src={featured.img} alt="" loading="lazy" />
-                <span className="hm-sheen" />
-                <span className="bl-badge">{hi ? "विशेष लेख" : "Featured"}</span>
-              </div>
-              <div className="bl-featured-body">
-                <p className="bl-cat">{pick(language, featured.catEn, featured.catHi)}</p>
-                <h3>
-                  <Link className="bl-stretch" to={`/blog/${featured.slug}`}>
-                    {pick(language, featured.titleEn, featured.titleHi)}
-                  </Link>
-                </h3>
-                <p className="bl-excerpt">{hi ? featured.hi : featured.en}</p>
-                <div className="bl-foot">
-                  <ArticleMeta article={featured} hi={hi} />
-                  <span className="bl-read" aria-hidden="true">
-                    {readLabel} <span>→</span>
-                  </span>
-                </div>
-              </div>
-            </article>
+        {/* key: re-run the reveal when the topic changes */}
+        <div key={filter} className="mt-8 space-y-8">
+          {featured ? (
+            <FeaturedCard article={featured} t={t} hi={hi} showBadge={filter === "all"} />
+          ) : (
+            <p className="text-muted">{t.empty}</p>
           )}
 
-          {/* Article grid */}
-          <div className="bl-grid">
-            {rest.map((article, i) => (
-              <article className="bl-card bl-watch" key={article.slug} style={{ "--i": i % 3 }}>
-                <div className="bl-card-media">
-                  <img src={article.img} alt="" loading="lazy" />
-                  <span className="hm-sheen" />
-                  <span className="bl-num">{String(i + (featured ? 2 : 1)).padStart(2, "0")}</span>
-                </div>
-                <div className="bl-card-body">
-                  <p className="bl-cat">{pick(language, article.catEn, article.catHi)}</p>
-                  <h3>
-                    <Link className="bl-stretch" to={`/blog/${article.slug}`}>
-                      {pick(language, article.titleEn, article.titleHi)}
-                    </Link>
-                  </h3>
-                  <p className="bl-excerpt">{hi ? article.hi : article.en}</p>
-                  <div className="bl-foot">
-                    <ArticleMeta article={article} hi={hi} />
-                    <span className="bl-read" aria-hidden="true">
-                      {readLabel} <span>→</span>
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          {rest.length > 0 && (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((a, i) => (
+                <ArticleCard key={a.slug} article={a} number={i + 2} index={i} t={t} hi={hi} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

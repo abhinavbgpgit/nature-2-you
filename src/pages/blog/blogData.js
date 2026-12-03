@@ -1,5 +1,6 @@
 // Public domain photo (USDA), via Wikimedia Commons
 import imgWorms from "../../assets/blog/kenchua-hath-mein.jpg"
+import imgPesticide from "../../assets/blog/keetnashak/chhidkav-dhan.jpg"
 import imgMicrobes from "../../assets/natural_farming/p_microbes.jpg"
 import imgTrees from "../../assets/natural_farming/p_bio.jpg"
 import imgNeem from "../../assets/natural_farming/jeevamrit.jpg"
@@ -11,6 +12,21 @@ import imgTourism from "../../assets/audience/kids.jpg"
 // `hasBody` marks articles whose full text is written (see BlogArticlePage);
 // the rest show their summary and a "coming soon" note for now.
 export const ARTICLES = [
+  {
+    slug: "rasayanik-keetnashak-aur-kisan",
+    catEn: "Research Based",
+    catHi: "रिसर्च आधारित",
+    titleEn: "Chemical pesticides: what happens inside the plant, and how the farmer gets trapped",
+    titleHi: "रासायनिक कीटनाशक: पौधे के अंदर क्या होता है, और किसान कैसे फँसता है",
+    img: imgPesticide,
+    imgCredit: "फ़ोटो: T. R. Shankar Raman (CC BY-SA 4.0)",
+    imgHref: "https://commons.wikimedia.org/wiki/File:Sulawesi_farmer_rice_agrochemical_2.jpg",
+    mins: 15,
+    theme: "khet",
+    en: "Where does the spray go after it leaves the tank? Why does the same medicine stop working? And why does the bill keep growing every year?",
+    hi: "टंकी से निकलने के बाद दवा कहाँ जाती है? वही दवा कुछ साल बाद काम करना क्यों बंद कर देती है? और दवा का बिल हर साल क्यों बढ़ता जाता है? आसान भाषा में पूरी बात।",
+    hasBody: true,
+  },
   {
     slug: "kenchua-khet-ka-mazdoor",
     catEn: "Soil",

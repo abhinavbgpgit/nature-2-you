@@ -3,12 +3,15 @@ import { Link, Navigate, useParams } from "react-router-dom"
 import { pick } from "../pageData"
 import useScrollReveal from "../../hooks/useScrollReveal"
 import { ARTICLES, findArticle } from "./blogData"
-import { ArticleMeta } from "../BlogPage"
+import ArticleMeta from "./ArticleMeta"
 import KenchuaArticle from "./articles/KenchuaArticle"
+import KeetnashakArticle from "./articles/keetnashak/KeetnashakArticle"
+import KhetArticleLayout from "./KhetArticleLayout"
 
 // Full text of each written article, by slug.
 const BODIES = {
   "kenchua-khet-ka-mazdoor": KenchuaArticle,
+  "rasayanik-keetnashak-aur-kisan": KeetnashakArticle,
 }
 
 export default function BlogArticlePage({ language }) {
@@ -43,6 +46,11 @@ export default function BlogArticlePage({ language }) {
   const title = pick(language, article.titleEn, article.titleHi)
   const related = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3)
 
+  // Articles written in the KhetKitab theme bring their own hero and chapters.
+  if (article.theme === "khet" && Body) {
+    return <KhetArticleLayout rootRef={rootRef} barRef={barRef} body={Body} related={related} language={language} />
+  }
+
   return (
     <div ref={rootRef} className={`ar-page ${hi ? "bl-hi" : ""}`}>
       <div className="ar-progress" aria-hidden="true">
@@ -63,7 +71,17 @@ export default function BlogArticlePage({ language }) {
           </div>
           <figure className="ar-hero-media">
             <img src={article.img} alt="" />
-            {article.imgCredit && <figcaption>{article.imgCredit}</figcaption>}
+            {article.imgCredit && (
+              <figcaption>
+                {article.imgHref ? (
+                  <a href={article.imgHref} target="_blank" rel="noreferrer">
+                    {article.imgCredit}
+                  </a>
+                ) : (
+                  article.imgCredit
+                )}
+              </figcaption>
+            )}
           </figure>
         </div>
       </header>
