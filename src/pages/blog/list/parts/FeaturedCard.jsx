@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom"
 import ClockMeta from "./ClockMeta"
+import DateMeta from "./DateMeta"
 
 // बड़ा कार्ड (सूची का पहला लेख)। बाईं ओर फ़ोटो, दाईं ओर विषय, शीर्षक, परिचय,
-// समय और नारंगी "पूरा लेख पढ़ें" बटन (लेख अभी लिखा नहीं गया तो "जल्द आ रहा है")।
+// तारीख़, समय और नारंगी "पूरा लेख पढ़ें" बटन (लेख अभी लिखा नहीं गया तो "जल्द आ रहा है")।
 // `showBadge`: "★ विशेष लेख" सिर्फ़ "सभी" वाली सूची में। पूरा कार्ड क्लिक होता है।
 export default function FeaturedCard({ article, t, hi, showBadge }) {
   const title = hi ? article.titleHi : article.titleEn
@@ -35,7 +36,10 @@ export default function FeaturedCard({ article, t, hi, showBadge }) {
         <p className="mt-3 text-ink text-base leading-relaxed">{hi ? article.hi : article.en}</p>
 
         <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3">
-          <ClockMeta text={t.mins(article.mins)} />
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <DateMeta date={article.date} hi={hi} />
+            <ClockMeta text={t.mins(article.mins)} />
+          </span>
           {article.hasBody ? (
             <span className="inline-flex items-center gap-2 bg-accent group-hover:bg-accent-dark text-white font-bold px-5 py-2.5 rounded-full shadow-card transition-colors" aria-hidden="true">
               {t.readFull} <span className="transition-transform group-hover:translate-x-1">→</span>

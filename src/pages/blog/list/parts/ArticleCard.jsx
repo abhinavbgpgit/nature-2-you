@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom"
 import ClockMeta from "./ClockMeta"
+import DateMeta from "./DateMeta"
 
 // एक लेख का कार्ड: ऊपर रंगीन पट्टी (hover पर भरती है), फ़ोटो पर नंबर और
-// विषय, शीर्षक, तीन लाइन का परिचय, नीचे समय और "पढ़ें →" (या "जल्द आ रहा है")।
+// विषय, तारीख़, शीर्षक, तीन लाइन का परिचय, नीचे समय और "पढ़ें →" (या "जल्द आ रहा है")।
 // पूरा कार्ड क्लिक होता है। `index` से कार्ड एक-एक करके दिखते हैं।
 export default function ArticleCard({ article, number, index, t, hi }) {
   const title = hi ? article.titleHi : article.titleEn
@@ -32,7 +33,8 @@ export default function ArticleCard({ article, number, index, t, hi }) {
       </div>
 
       <div className="flex flex-col flex-1 p-5">
-        <h3 className="text-[1.15rem] font-bold text-ink leading-[1.5] group-hover:text-primary transition-colors">
+        <DateMeta date={article.date} hi={hi} />
+        <h3 className="mt-1.5 text-[1.15rem] font-bold text-ink leading-[1.5] group-hover:text-primary transition-colors">
           {/* the link covers the whole card */}
           <Link to={`/blog/${article.slug}`} className="after:absolute after:inset-0">
             {title}
