@@ -109,10 +109,12 @@ export const ARTICLES = [
     titleEn: "Additional farm income through agro tourism",
     titleHi: "कृषि पर्यटन से अतिरिक्त आय",
     img: imgTourism,
-    mins: 4,
+    mins: 12,
     date: "2026-07-08",
     en: "School visits, farm stays and harvest days: turning a natural farm into a second income.",
     hi: "स्कूल भ्रमण, फार्म स्टे और फसल उत्सव: प्राकृतिक खेत को दूसरी आय का ज़रिया बनाना।",
+    theme: "khet",
+    hasBody: true,
   },
 ]
 

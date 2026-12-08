@@ -6,12 +6,14 @@ import { ARTICLES, findArticle } from "./blogData"
 import ArticleMeta from "./ArticleMeta"
 import KenchuaArticle from "./articles/KenchuaArticle"
 import KeetnashakArticle from "./articles/keetnashak/KeetnashakArticle"
+import AgriTourismArticle from "./articles/krishi-paryatan/AgriTourismArticle"
 import KhetArticleLayout from "./KhetArticleLayout"
 
 // Full text of each written article, by slug.
 const BODIES = {
   "kenchua-khet-ka-mazdoor": KenchuaArticle,
   "rasayanik-keetnashak-aur-kisan": KeetnashakArticle,
+  "krishi-paryatan-se-aay": AgriTourismArticle,
 }
 
 export default function BlogArticlePage({ language }) {

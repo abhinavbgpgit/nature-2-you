@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom"
 import { FeaturePill, KhetHero, TopBand } from "../khet"
-import PlantIllustration from "./PlantIllustration"
+import heroBackground from "../../../../../assets/blog/keetnashak/chemical_pestiside_blog_hero_pic.png"
 
-// HERO: ऊपर की पट्टी (श्रेणी + "सभी लेख" लिंक), छोटे चिप्स, लेख का नाम,
-// एक लाइन का परिचय, इस लेख में क्या मिलेगा (✓ वाली लाइनें), और पौधे की तस्वीर।
+// HERO: blog list page जैसी panel styling और pesticide विषय की background image.
 export default function Hero() {
   return (
     <>
@@ -13,13 +12,16 @@ export default function Hero() {
           left="रिसर्च आधारित"
           right={
             <Link to="/blog" className="text-white hover:underline">
-              ← सभी लेख
+              ← सभी ब्लॉग
             </Link>
           }
         />
       </div>
 
       <KhetHero
+        chipClassName="!h-8 !inline-flex !items-center !justify-center !leading-none"
+        panelClassName="min-h-[70vh]"
+        backgroundImage={heroBackground}
         chips={[
           { text: "4 भाग", tone: "danger" },
           { text: "15 मिनट पढ़ें" },
@@ -28,7 +30,6 @@ export default function Hero() {
         titleTop="रासायनिक कीटनाशक:"
         titleBottom="पौधे के अंदर क्या होता है?"
         subtitle="और किसान दवा के इस चक्र में कैसे फँसता है — आसान भाषा में पूरी बात।"
-        art={<PlantIllustration />}
       >
         <div className="grid sm:grid-cols-2 gap-2 mt-5">
           <FeaturePill>दवा पौधे में कैसे जाती है</FeaturePill>

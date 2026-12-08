@@ -4,7 +4,7 @@ import ArticleCard from "./list/parts/ArticleCard"
 
 // Page frame for blog articles written in the KhetKitab theme
 // (blogData: theme: "khet"). The article itself (hero, chapters …) comes
-// from `Body`; this frame adds the reading-progress stripe and "और लेख पढ़ें".
+// from `Body`; this frame adds the reading-progress stripe and related blogs.
 export default function KhetArticleLayout({ rootRef, barRef, body, related, language }) {
   const Body = body
   const hi = language === "hi"
@@ -32,9 +32,9 @@ function RelatedArticles({ related, hi }) {
     <section className="bg-surface mt-16 py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 ar-watch">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-primary-dark">{hi ? "और लेख पढ़ें" : "Keep reading"}</h2>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-primary-dark">{hi ? "और ब्लॉग पढ़ें" : "Keep reading"}</h2>
           <KhetButton variant="outline" to="/blog">
-            ← {hi ? "सभी लेख" : "All articles"}
+            ← {hi ? "सभी ब्लॉग" : "All articles"}
           </KhetButton>
         </div>
         {/* same cards as the /blog page */}
