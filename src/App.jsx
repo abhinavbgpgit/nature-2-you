@@ -17,6 +17,7 @@ import SchoolCurriculumPage from "./pages/school-curriculum/SchoolCurriculumPage
 import HomePage from "./pages/home/HomePage"
 import NaturalFarmingPage from "./pages/NaturalFarmingPage"
 import NaturalFarmingFaqPage from "./pages/NaturalFarmingFaqPage"
+import NaturalFarmingPestsPage from "./pages/NaturalFarmingPestsPage"
 import CsrConceptPage from "./pages/CsrConceptPage"
 import Model1Page from "./pages/Model1Page"
 import ResearchPage from "./pages/ResearchPage"
@@ -31,6 +32,7 @@ function App() {
         <Route path="/" element={<HomePage language={language} />} />
         <Route path="/natural-farming" element={<NaturalFarmingPage language={language} />} />
         <Route path="/natural-farming/nutrients" element={<NutrientsPage language={language} />} />
+        <Route path="/natural-farming/keede" element={<NaturalFarmingPestsPage language={language} />} />
         <Route path="/natural-farming/faq" element={<NaturalFarmingFaqPage language={language} />} />
         <Route path="/farming-model" element={<FarmingModelPage language={language} />} />
         <Route path="/farming-model/jugaad-incubator" element={<IncubatorPage language={language} />} />

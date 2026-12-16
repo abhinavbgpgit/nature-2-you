@@ -18,6 +18,7 @@ const headerCopy = {
       items: [
         ["What is natural farming", "/natural-farming"],
         ["Plant nutrients", "/natural-farming/nutrients"],
+        ["Insects & allies", "/natural-farming/keede"],
         ["Common questions", "/natural-farming/faq"],
       ],
     },
@@ -51,6 +52,7 @@ const headerCopy = {
       items: [
         ["प्राकृतिक खेती क्या है", "/natural-farming"],
         ["पोषक तत्व", "/natural-farming/nutrients"],
+        ["कीट-पतंगे", "/natural-farming/keede"],
         ["सामान्य प्रश्न", "/natural-farming/faq"],
       ],
     },

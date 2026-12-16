@@ -1,9 +1,11 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { /* PageHero, */ SectionIntro } from "./pageShared"
+import { SectionIntro } from "./pageShared"
+import { FeaturePill, KhetHero, TopBand } from "../components/khet"
 import { faqQuestions } from "./naturalFarmingFaqData"
 import { nfContent } from "./naturalFarmingContent"
 import { nfImages, benefitImages, ecosystemImages, principleImages } from "./naturalFarmingImages"
+import naturalFarmingHero from "../assets/natural_farming/natural_farming_hero.png"
 
 // Photo with a small credit line; `description` doubles as the alt text.
 function Photo({ image, description, className = "" }) {
@@ -58,21 +60,41 @@ export default function NaturalFarmingPage({ language }) {
 
   return (
     <div className="nf-page">
-      {/* Hero hidden for now — uncomment to bring back the background-image banner.
-      <PageHero
-        eyebrow={hi ? "प्राकृतिक खेती" : "Natural farming"}
-        title={hi ? "प्राकृतिक खेती क्या है ?" : "Bringing the soil back to life."}
-        text={
-          hi
-            ? "मिट्टी, पानी और परिवार की सेहत को केंद्र में रखने वाली कम लागत की खेती। नीचे स्क्रॉल करें और विस्तार से जानें।"
-            : "A low-input way of farming that puts soil, water, and family health at the center. Scroll down to explore it in detail."
-        }
-        image="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=2200&q=80"
-      />
-      */}
+      <div className="max-w-6xl mx-auto sm:px-6">
+        <TopBand
+          left={hi ? "प्राकृतिक खेती" : "Natural farming"}
+          right={hi ? "मिट्टी, पानी और किसान की सेहत" : "Soil, water, and farmer wellbeing"}
+        />
+      </div>
+      <KhetHero
+        titleTop={hi ? "प्राकृतिक खेती:" : "Natural farming:"}
+        titleBottom={c.intro.title}
+        titleBottomClassName="text-[1.5rem] sm:text-[1.9rem] lg:text-[2.2rem]"
+        subtitle={hi
+          ? "मिट्टी को स्वस्थ रखने, पानी बचाने और खेती की लागत घटाने में मदद करने वाला प्रकृति के साथ खेती का तरीका।"
+          : "A way of farming with nature that aims to keep soil healthy, save water, and reduce farming costs."}
+        chips={[
+          { text: hi ? "मिट्टी की सेहत" : "Healthy soil", tone: "danger" },
+          { text: hi ? "कम लागत" : "Lower input costs" },
+          { text: hi ? "आसान जानकारी" : "Plain language" },
+        ]}
+        chipClassName="!h-8 !inline-flex !items-center !justify-center !leading-none"
+        panelClassName="min-h-[70vh]"
+        backgroundImage={naturalFarmingHero}
+      >
+        <div className="grid gap-2 mt-5 sm:grid-cols-2">
+          <FeaturePill>{hi ? "मिट्टी में जीवन लौटाएँ" : "Bring life back to the soil"}</FeaturePill>
+          <FeaturePill>{hi ? "खेत के संसाधनों का उपयोग करें" : "Use resources from the farm"}</FeaturePill>
+          <FeaturePill>{hi ? "पानी और जैव-विविधता सँभालें" : "Care for water and biodiversity"}</FeaturePill>
+          <FeaturePill>{hi ? "खेती का खर्च समझकर घटाएँ" : "Understand and reduce farm costs"}</FeaturePill>
+        </div>
+        <a className="primary-btn inline-flex mt-6" href="#natural-farming-intro">
+          {hi ? "प्राकृतिक खेती जानें ↓" : "Explore natural farming ↓"}
+        </a>
+      </KhetHero>
 
-      {/* What is natural farming — nf-first adds room for the fixed header now that the hero is hidden */}
-      <section className="section bg-white nf-first">
+      {/* What is natural farming */}
+      <section className="section bg-white" id="natural-farming-intro">
         <SectionIntro eyebrow={c.intro.eyebrow} title={c.intro.title} />
         <div className="nf-intro">
           <div>

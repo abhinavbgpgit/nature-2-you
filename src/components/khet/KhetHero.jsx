@@ -5,7 +5,7 @@
 // should not take more than 2-3 lines on a laptop screen.
 //
 // chips = [{ text, tone: "danger" | "plain" }]
-export default function KhetHero({ titleTop, titleBottom, titleSingleLine = false, subtitle, chips = [], chipClassName = "", panelClassName = "", backgroundImage, art, children }) {
+export default function KhetHero({ titleTop, titleBottom, titleBottomClassName = "", titleSingleLine = false, subtitle, chips = [], chipClassName = "", panelClassName = "", backgroundImage, art, children }) {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
       <div
@@ -32,7 +32,7 @@ export default function KhetHero({ titleTop, titleBottom, titleSingleLine = fals
               line-height 40px and would squeeze the two Hindi lines together. */}
           <h1 className={`text-[1.75rem] sm:text-[2.25rem] lg:text-[2.6rem] font-extrabold leading-[1.5] ${titleSingleLine ? "sm:whitespace-nowrap" : ""}`}>
             <span className={`${titleSingleLine ? "inline text-[#07584f]" : "block text-primary"}`}>{titleTop}</span>
-            {titleBottom && <span className={`${titleSingleLine ? "inline text-[#b85b12]" : "block mt-1 text-accent"}`}>{titleSingleLine ? ` ${titleBottom}` : titleBottom}</span>}
+            {titleBottom && <span className={`${titleSingleLine ? "inline text-[#b85b12]" : "block mt-1 text-accent"} ${titleBottomClassName}`}>{titleSingleLine ? ` ${titleBottom}` : titleBottom}</span>}
           </h1>
           {subtitle && <p className="mt-3 text-base md:text-lg text-ink leading-relaxed">{subtitle}</p>}
           {children}
