@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { Link, Navigate, useParams } from "react-router-dom"
+import { Link, Navigate, useLocation, useParams } from "react-router-dom"
 import { pick } from "../pageData"
 import useScrollReveal from "../../hooks/useScrollReveal"
 import { ARTICLES, findArticle } from "./blogData"
@@ -7,6 +7,7 @@ import ArticleMeta from "./ArticleMeta"
 import KenchuaArticle from "./articles/KenchuaArticle"
 import KeetnashakArticle from "./articles/keetnashak/KeetnashakArticle"
 import AgriTourismArticle from "./articles/krishi-paryatan/AgriTourismArticle"
+import SoilHealthArticle from "./articles/mitti-janch/SoilHealthArticle"
 import KhetArticleLayout from "./KhetArticleLayout"
 
 // Full text of each written article, by slug.
@@ -14,18 +15,48 @@ const BODIES = {
   "kenchua-khet-ka-mazdoor": KenchuaArticle,
   "rasayanik-keetnashak-aur-kisan": KeetnashakArticle,
   "krishi-paryatan-se-aay": AgriTourismArticle,
+  "mitti-ka-health-checkup": SoilHealthArticle,
 }
 
 export default function BlogArticlePage({ language }) {
   const { slug } = useParams()
+  const location = useLocation()
   const article = findArticle(slug)
   const hi = language === "hi"
   const rootRef = useRef(null)
   const barRef = useRef(null)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [slug])
+    if (!location.hash) {
+      window.scrollTo(0, 0)
+      return
+    }
+
+    const timer = window.setTimeout(() => {
+      const id = decodeURIComponent(location.hash.slice(1))
+      const section = document.getElementById(id)
+      if (section) {
+        const documentElement = document.documentElement
+        const scrollBehavior = documentElement.style.scrollBehavior
+        documentElement.style.scrollBehavior = "auto"
+
+        if (window.innerWidth < 1220) {
+          const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect?.().height
+            || document.querySelector(".site-header")?.offsetHeight
+            || 118
+          const top = section.getBoundingClientRect().top + window.scrollY - headerHeight - 32
+          window.scrollTo({ top: Math.max(top, 0), behavior: "auto" })
+        } else {
+          section.scrollIntoView({ block: "start", behavior: "auto" })
+        }
+
+        window.requestAnimationFrame(() => {
+          documentElement.style.scrollBehavior = scrollBehavior
+        })
+      }
+    }, 100)
+    return () => window.clearTimeout(timer)
+  }, [slug, location.hash])
 
   useScrollReveal(rootRef, {
     selector: ".ar-watch",

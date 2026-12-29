@@ -7441,7 +7441,17 @@ a.sch-card:hover {
 }
 
 /* Sections */
-.ar-sec { margin-top: 60px; scroll-margin-top: 100px; }
+.ar-sec { margin-top: 60px; scroll-margin-top: 106px; }
+.soil-health-content .ar-num { display: none; }
+.soil-health-content .ar-sec-head {
+  border-radius: 14px;
+  background: #EAF6EC;
+  padding: 14px 18px;
+}
+.rozgar-section { padding-top: 4px; }
+.rozgar-section .ar-sec-head h2 { max-width: 680px; }
+.rozgar-section .ar-lede { max-width: 720px; }
+.rozgar-section .ar-callout { margin-top: 24px; }
 .ar-sec-head { display: flex; align-items: center; gap: 14px; }
 .ar-num {
   display: grid;
@@ -7608,6 +7618,26 @@ a.sch-card:hover {
 .ar-closing p { margin: 0 0 14px; color: var(--ink); font-size: 1.05rem; line-height: 1.9; }
 .ar-punch { margin-top: 20px !important; border-top: 1px solid #CFE6D4; padding-top: 18px; }
 .ar-punch span { display: block; color: var(--leaf); font-size: clamp(1.2rem, 2.8vw, 1.45rem); font-weight: 900; line-height: 1.6; }
+
+@media (max-width: 639px) {
+  html { scroll-padding-top: 150px; }
+  .ar-sec { margin-top: 44px; scroll-margin-top: 0; }
+  .ar-sec-head { align-items: flex-start; gap: 10px; }
+  .ar-num { width: 38px; height: 38px; font-size: 1.05rem; }
+  .ar-sec-head h2 { font-size: 1.45rem; line-height: 1.45; }
+  .ar-lede { font-size: 1rem; line-height: 1.75; }
+  .ar-steps li { gap: 10px; padding-bottom: 14px; }
+  .ar-steps li::before { left: 18px; }
+  .ar-step-dot { width: 38px; height: 38px; font-size: 1rem; }
+  .ar-steps li > div { padding: 12px 14px; }
+  .ar-steps b { font-size: 1.02rem; }
+  .ar-steps p { font-size: 0.95rem; line-height: 1.7; }
+  .ar-points { gap: 10px; }
+  .ar-point { padding: 14px; }
+  .ar-point h3 { font-size: 1.05rem; }
+  .ar-point p { line-height: 1.7; }
+  .ar-callout { padding: 16px; }
+}
 @media (min-width: 760px) { .ar-closing { padding: 40px 44px; } }
 
 /* Coming soon */

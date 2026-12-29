@@ -5,9 +5,9 @@ import { CountUp } from "../schemes/SaathiHeroScene"
 // colours, full sentences, and one gentle fade-up when a block scrolls into
 // view (.ar-watch gets .ar-in from BlogArticlePage).
 
-export function ArSection({ id, num, title, lede, children }) {
+export function ArSection({ id, num, title, lede, className = "", children }) {
   return (
-    <section id={id} className="ar-sec">
+    <section id={id} className={`ar-sec ${className}`}>
       <header className="ar-sec-head ar-watch">
         <span className="ar-num">{num}</span>
         <h2>{title}</h2>

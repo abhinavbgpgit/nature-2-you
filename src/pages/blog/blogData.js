@@ -7,11 +7,26 @@ import imgNeem from "../../assets/natural_farming/jeevamrit.jpg"
 import imgMulch from "../../assets/natural_farming/p_mulch.jpg"
 import imgFood from "../../assets/natural_farming/b_food.jpg"
 import imgTourism from "../../assets/audience/kids.jpg"
+import imgSoilTest from "../../assets/natural_farming/b_soil.jpg"
 
 // Every blog article. Each one opens at /blog/<slug>.
 // `hasBody` marks articles whose full text is written (see BlogArticlePage);
 // the rest show their summary and a "coming soon" note for now.
 export const ARTICLES = [
+  {
+    slug: "mitti-ka-health-checkup",
+    catEn: "Soil",
+    catHi: "मिट्टी की बात",
+    titleEn: "Soil health checkup: save fertilizer cost and improve farm yield",
+    titleHi: "खेत की मिट्टी का हेल्थ चेकअप!",
+    img: imgSoilTest,
+    mins: 14,
+    date: "2026-12-16",
+    theme: "khet",
+    en: "How to collect a soil sample correctly, where to get it tested, and how village youth can start a soil testing service.",
+    hi: "मिट्टी की सही जाँच से खाद का पैसा बचेगा, फसल को सही पोषण मिलेगा और गाँव के युवाओं को नया रोजगार मिल सकता है।",
+    hasBody: true,
+  },
   {
     slug: "rasayanik-keetnashak-aur-kisan",
     catEn: "Research Based",
